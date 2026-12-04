@@ -17,8 +17,14 @@ async function obter(codigo){
   return true;
 }
 const $=s=>document.querySelector(s);
-if($('#app')){ /* a app já está aberta: procura uma versão nova para a próxima vez */
-  if(localStorage.treinosC)setTimeout(()=>obter(localStorage.treinosC).catch(()=>{}),3000);
+if($('#app')){ /* a app já está aberta: procura uma versão nova e muda para ela */
+  let aVer=false;
+  const ver=async()=>{
+    if(aVer||document.hidden||!localStorage.treinosC)return;aVer=true;
+    try{if(await obter(localStorage.treinosC)&&!$('#dlg').open)location.reload()}catch{}
+    aVer=false;
+  };
+  setTimeout(ver,1500);document.addEventListener('visibilitychange',ver);
 }else{
   const abrir=async codigo=>{
     $('#f button').disabled=true;$('#m').textContent='A abrir…';

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Treinos</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Treinos">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ffffff">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="icon" href="icone-180.png">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;background:#fff;color:#000;font:17px/1.35 -apple-system,system-ui,"Segoe UI",sans-serif;text-align:center}
+img{width:96px;height:96px;border-radius:22px}
+h1{margin:0;font-size:32px;letter-spacing:-.015em}
+[hidden]{display:none!important}
+ol{margin:0;padding:0;list-style:none;display:grid;gap:10px;width:min(320px,100%);text-align:left}
+li{background:#f2f2f7;border-radius:18px;padding:14px 18px}
+li b{color:#d70f2b;margin-right:8px}
+form{display:grid;gap:12px;width:min(320px,100%)}
+input{height:56px;border:0;border-radius:18px;background:#f2f2f7;text-align:center;font:inherit;font-weight:600;font-size:19px;width:100%}
+button{min-height:54px;border:0;border-radius:27px;background:#d70f2b;color:#fff;font:inherit;font-weight:600;font-size:18px;cursor:pointer}
+button:disabled{opacity:.6}
+#ja{background:none;color:#d70f2b;min-height:44px;font-size:17px}
+#m{margin:0;min-height:1.35em;color:#68686e}
+:focus-visible{outline:3px solid #0a6cff;outline-offset:2px}
+</style>
+</head>
+<body>
+<img src="icone-180.png" alt="">
+<h1>Treinos</h1>
+<ol id="inst" hidden><li><b>1</b>Toca em Partilhar</li><li><b>2</b>Adicionar ao ecrã principal</li><li><b>3</b>Abre a app pelo ícone</li></ol>
+<button id="ja" hidden>Já a tenho no ecrã</button>
+<form id="f" hidden><input id="c" aria-label="Código" placeholder="Código" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" required><button>Abrir</button></form>
+<p id="m" role="status"></p>
+<script src="abrir.js"></script>
+</body>
+</html>
